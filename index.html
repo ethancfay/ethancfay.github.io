@@ -8,7 +8,10 @@
 <meta name="description" content="Ethan Chun Fung Au-Yeung — Computer Science at UMass Amherst. Hackathon projects in ML, data and full-stack.">
 <meta property="og:title" content="Ethan Chun Fung Au-Yeung">
 <meta property="og:description" content="CS at UMass Amherst. Data, ML and full-stack hackathon projects.">
-<meta property="og:image" content="img/umass-banner.jpg">
+<meta property="og:image" content="https://ethanauyeung.com/img/umass-banner.jpg">
+<meta property="og:url" content="https://ethanauyeung.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161a'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%23f0b45c'%3EEA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,7 +114,7 @@ nav.top .wrap { display: flex; align-items: center; justify-content: space-betwe
 .eyebrow { font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0; }
 h1 {
   font-family: var(--display); font-weight: 800; letter-spacing: -0.035em;
-  font-size: clamp(48px, 9vw, 92px); line-height: .95; margin: 14px 0 22px; text-wrap: balance;
+  font-size: clamp(40px, 6vw, 64px); line-height: 1; margin: 14px 0 22px; text-wrap: balance;
 }
 .tagline { font-family: var(--display); font-weight: 500; font-size: clamp(22px, 3vw, 30px); line-height: 1.25; margin: 0 0 18px; letter-spacing: -0.01em; }
 .tagline span { color: var(--muted); }
@@ -161,6 +164,8 @@ h2 { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 4vw, 
 .card.wide .visual.optics img { object-fit: cover; }
 .card.wide .visual.beatopia { background: #16131f; }
 .card.wide .visual.beatopia img { object-fit: cover; object-position: center; }
+.card.wide .visual.shot { background: #111; }
+.card.wide .visual.shot img { object-fit: cover; object-position: left top; }
 .visual svg { width: 100%; height: auto; max-height: 300px; padding: 22px; }
 .visual .cap { position: absolute; left: 14px; bottom: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); background: color-mix(in srgb, var(--bg) 80%, transparent); padding: 3px 8px; border-radius: 6px; }
 .body { padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -347,6 +352,29 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; display
         </div>
       </article>
 
+      <!-- CourtVision -->
+      <article class="card wide">
+        <div class="visual shot">
+          <img src="img/courtvision-app.jpg" alt="Screenshot of the CourtVision app: a sample Celtics vs Lakers game with box score, player cards and recent-form sparklines">
+        </div>
+        <div class="body">
+          <p class="kicker">Full-stack ML · HACK(H)ER 413 · Feb 2026</p>
+          <h3>CourtVision</h3>
+          <span class="award">🏆 Best AI/ML Hack</span>
+          <p>An NBA platform for new fans: tonight's game predictions, AI scouting reports, and a fact-checker for sports-media hot takes. Built in 24 hours.</p>
+          <ul>
+            <li>Trained XGBoost on <span class="num">24</span> features from <span class="num">2</span> NBA seasons (<span class="num">1,000</span> games), with <span class="num">60%</span> accuracy on held-out games.</li>
+            <li>Gemini (later switched to Groq) writes player scouting reports and grades media claims against the stats.</li>
+          </ul>
+          <div class="chips"><span>Python</span><span>FastAPI</span><span>XGBoost</span><span>Next.js</span><span>Supabase</span><span>Redis</span><span>Gemini API</span><span>Groq</span></div>
+          <div class="links">
+            <a href="https://court-vision-ten.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+            <a href="https://github.com/ethancfay/CourtVision" target="_blank" rel="noopener">Code ↗</a>
+            <a href="https://devpost.com/software/courtvision-ydejwi" target="_blank" rel="noopener">Devpost ↗</a>
+          </div>
+        </div>
+      </article>
+
       <!-- Optics -->
       <article class="card wide">
         <div class="visual optics">
@@ -401,62 +429,8 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; display
         </div>
       </article>
 
-      <!-- CourtVision -->
-      <article class="card">
-        <div class="visual">
-          <svg viewBox="0 0 420 270" role="img" aria-label="CourtVision architecture: NBA game data is ingested on a schedule into Supabase, an XGBoost model makes predictions stored in Redis, an LLM on Groq writes scouting reports and fact-checks, and a Next.js app on Vercel shows it all.">
-            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-            <text x="210" y="16" text-anchor="middle" class="s-sub" letter-spacing="2">COURTVISION / DATA FLOW</text>
-            <rect x="12" y="38" width="118" height="50" rx="9" class="s-box"/>
-            <text x="71" y="60" text-anchor="middle" class="s-label">NBA game logs</text>
-            <text x="71" y="77" text-anchor="middle" class="s-sub">balldontlie API</text>
-            <rect x="151" y="38" width="118" height="50" rx="9" class="s-box"/>
-            <text x="210" y="60" text-anchor="middle" class="s-label">Scheduled ingest</text>
-            <text x="210" y="77" text-anchor="middle" class="s-sub">APScheduler</text>
-            <rect x="290" y="38" width="118" height="50" rx="9" class="s-box"/>
-            <text x="349" y="60" text-anchor="middle" class="s-label">Supabase</text>
-            <text x="349" y="77" text-anchor="middle" class="s-sub">Postgres</text>
-            <path d="M130 63H149" class="s-arrow" marker-end="url(#ah)"/>
-            <path d="M269 63H288" class="s-arrow" marker-end="url(#ah)"/>
-            <path d="M349 88V112H280" class="s-arrow" marker-end="url(#ah)"/>
-            <path d="M349 112V122" class="s-arrow"/>
-            <rect x="151" y="112" width="128" height="52" rx="9" class="s-box-hi"/>
-            <text x="215" y="134" text-anchor="middle" class="s-label">XGBoost model</text>
-            <text x="215" y="151" text-anchor="middle" class="s-sub">2 seasons of games</text>
-            <rect x="300" y="122" width="108" height="42" rx="9" class="s-box"/>
-            <text x="354" y="141" text-anchor="middle" class="s-label">Groq LLM</text>
-            <text x="354" y="156" text-anchor="middle" class="s-sub">scouting + fact-check</text>
-            <rect x="12" y="112" width="118" height="52" rx="9" class="s-box"/>
-            <text x="71" y="134" text-anchor="middle" class="s-label">Redis</text>
-            <text x="71" y="151" text-anchor="middle" class="s-sub">Upstash</text>
-            <path d="M151 138H132" class="s-arrow" marker-end="url(#ah)"/>
-            <rect x="80" y="196" width="260" height="54" rx="10" class="s-box"/>
-            <text x="210" y="219" text-anchor="middle" class="s-label">FastAPI → Next.js on Vercel</text>
-            <text x="210" y="237" text-anchor="middle" class="s-sub">predictions · player cards · take verdicts</text>
-            <path d="M71 164V180H180V194" class="s-arrow" marker-end="url(#ah)"/>
-            <path d="M354 164V180H240V194" class="s-arrow" marker-end="url(#ah)"/>
-          </svg>
-        </div>
-        <div class="body">
-          <p class="kicker">Full-stack ML · HACK(H)ER 413 · Feb 2026</p>
-          <h3>CourtVision</h3>
-          <span class="award">🏆 Best AI/ML Hack</span>
-          <p>An NBA platform for new fans: tonight's game predictions, AI scouting reports, and a fact-checker for sports-media hot takes. Built in 24 hours.</p>
-          <ul>
-            <li>Trained XGBoost on <span class="num">24</span> features from <span class="num">2</span> NBA seasons (<span class="num">1,000</span> games), with <span class="num">60%</span> accuracy on held-out games.</li>
-            <li>An LLM on Groq (GPT-OSS 120B) writes player scouting reports and grades media claims against the stats.</li>
-          </ul>
-          <div class="chips"><span>Python</span><span>FastAPI</span><span>XGBoost</span><span>Next.js</span><span>Supabase</span><span>Redis</span><span>Groq</span></div>
-          <div class="links">
-            <a href="https://court-vision-ten.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
-            <a href="https://github.com/ethancfay/CourtVision" target="_blank" rel="noopener">Code ↗</a>
-            <a href="https://devpost.com/software/courtvision-ydejwi" target="_blank" rel="noopener">Devpost ↗</a>
-          </div>
-        </div>
-      </article>
-
       <!-- FlyWise -->
-      <article class="card">
+      <article class="card wide">
         <div class="visual">
           <svg viewBox="0 0 420 270" role="img" aria-label="Illustrative chart: forecast fare against days before departure. Fares dip to a low around 45 days out, which FlyWise flags as the best time to book, then rise sharply in the final weeks.">
             <text x="210" y="16" text-anchor="middle" class="s-sub" letter-spacing="2">FLYWISE / FARE FORECAST (ILLUSTRATIVE)</text>
@@ -548,7 +522,7 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; display
     <div class="two">
       <div class="panel">
         <div class="row-head"><h3>University of Massachusetts Amherst</h3><span class="when">2025 – 2029</span></div>
-        <p class="sub">B.S. Computer Science · Dean's List, Spring 2026</p>
+        <p class="sub">B.S. Computer Science · Dean's List, Spring 2026 · Chancellor's Award</p>
         <ul>
           <li>Data Structures (Java), Object-Oriented Programming</li>
           <li>Linear Algebra, Discrete Mathematics, Probability for CS</li>
