@@ -159,6 +159,8 @@ h2 { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 4vw, 
 .card.wide .visual img { object-fit: contain; object-position: center; }
 .card.wide .visual.optics { background: #021a47; display: flex; align-items: center; }
 .card.wide .visual.optics img { object-fit: cover; }
+.card.wide .visual.beatopia { background: #16131f; }
+.card.wide .visual.beatopia img { object-fit: cover; object-position: center; }
 .visual svg { width: 100%; height: auto; max-height: 300px; padding: 22px; }
 .visual .cap { position: absolute; left: 14px; bottom: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); background: color-mix(in srgb, var(--bg) 80%, transparent); padding: 3px 8px; border-radius: 6px; }
 .body { padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -284,7 +286,7 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; display
       <p class="eyebrow">Computer Science at UMass Amherst</p>
       <h1>Ethan Chun Fung Au&#8209;Yeung<span class="dot">.</span></h1>
       <p class="tagline">Turning messy data into a clear story.<br><span>Then building the app around it.</span></p>
-      <p class="bio">I'm a CS student who learns by shipping. Most of what I build happens in a weekend: ML models for NBA games, a flight-price forecaster, a hospital-outcomes study that won at ASA DataFest, and a tool that finds under-studied diseases in Massachusetts. I work in Java, Python and R, and I speak English, Cantonese and Mandarin.</p>
+      <p class="bio">I'm a CS student who learns by shipping. Most of what I build happens in a weekend: ML models for NBA games, a flight-price forecaster, a hospital-outcomes study that won at ASA DataFest, a tool that finds under-studied diseases in Massachusetts, and a browser sample editor for music producers. I work in Java, Python and R, and I speak English, Cantonese and Mandarin.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#work">See my projects →</a>
         <a class="btn btn-ghost" href="#contact">Get in touch</a>
@@ -295,20 +297,20 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; display
         <a href="https://devpost.com/eauyeung" target="_blank" rel="noopener">Devpost ↗</a>
       </div>
     </div>
-    <aside class="next" aria-label="Next up">
-      <p class="eyebrow">Next up</p>
-      <h3>HackUMass XIV</h3>
-      <span class="meta">UMass Amherst · Nov 13–15, 2026</span>
-      <p>Back for my second HackUMass, one year after building FlyWise at my first.</p>
-      <span class="count">Nov 13–15, 2026</span>
+    <aside class="next" aria-label="Latest build">
+      <p class="eyebrow">Latest build</p>
+      <h3>Beatopia</h3>
+      <span class="meta">HackUMass XIV · Nov 2026</span>
+      <p>Find a sample by describing it, then chop it into a beat right in the browser.</p>
+      <a class="count" href="https://beatopia-liart.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
     </aside>
   </div>
 
   <div class="stats" role="list">
     <div class="stat" role="listitem"><b>2</b><span>hackathon awards</span></div>
-    <div class="stat" role="listitem"><b>4</b><span>hackathons &amp; competitions</span></div>
+    <div class="stat" role="listitem"><b>5</b><span>hackathons &amp; competitions</span></div>
     <div class="stat" role="listitem"><b>17,446</b><span>patients analyzed at DataFest</span></div>
-    <div class="stat" role="listitem"><b>&lt;200ms</b><span>live game predictions</span></div>
+    <div class="stat" role="listitem"><b>14,000+</b><span>lines of TypeScript in one weekend</span></div>
   </div>
 
   <!-- PROJECTS -->
@@ -322,6 +324,29 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; display
     </div>
 
     <div class="projects">
+      <!-- Beatopia -->
+      <article class="card wide">
+        <div class="visual beatopia">
+          <img src="img/beatopia-sampler.jpg" alt="3D render of a colorful 16-pad sampler with a waveform screen, from the Beatopia home page">
+        </div>
+        <div class="body">
+          <p class="kicker">Audio + AI · HackUMass XIV · Nov 2026</p>
+          <h3>Beatopia</h3>
+          <p>Sample discovery for new producers. Describe a sound ("warm soul keys, sparse, around 90 BPM"), get beat-snapped 4–16 bar windows from a Creative Commons library, pull out stems, chop them in the browser, and export a WAV.</p>
+          <ul>
+            <li>I owned 2 of the 4 workstreams: the search UI and the browser sample editor, about <span class="num">14,000</span> lines of TypeScript and <span class="num">200+</span> tests.</li>
+            <li>Non-destructive editor (chop, reverse, pitch-shift, time-stretch) with full undo; edits re-render in <span class="num">16–55 ms</span> with a cache.</li>
+            <li>Wrote a custom WAV encoder for 44.1 kHz stereo export, checked sample by sample against decoded audio.</li>
+            <li>A Gemini editing assistant turns text requests into batches of edits that are checked before they apply.</li>
+          </ul>
+          <div class="chips"><span>TypeScript</span><span>Next.js</span><span>Tone.js</span><span>wavesurfer.js</span><span>Zustand</span><span>Gemini API</span></div>
+          <div class="links">
+            <a href="https://beatopia-liart.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+            <a href="https://github.com/ethancfay/Beatopia" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </div>
+      </article>
+
       <!-- Optics -->
       <article class="card wide">
         <div class="visual optics">
@@ -379,7 +404,7 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; display
       <!-- CourtVision -->
       <article class="card">
         <div class="visual">
-          <svg viewBox="0 0 420 270" role="img" aria-label="CourtVision architecture: NBA game data is ingested on a schedule into Supabase, an XGBoost model makes predictions cached in Redis, an LLM on Groq writes scouting reports and fact-checks, and a Next.js app on Vercel shows it all.">
+          <svg viewBox="0 0 420 270" role="img" aria-label="CourtVision architecture: NBA game data is ingested on a schedule into Supabase, an XGBoost model makes predictions stored in Redis, an LLM on Groq writes scouting reports and fact-checks, and a Next.js app on Vercel shows it all.">
             <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
             <text x="210" y="16" text-anchor="middle" class="s-sub" letter-spacing="2">COURTVISION / DATA FLOW</text>
             <rect x="12" y="38" width="118" height="50" rx="9" class="s-box"/>
@@ -397,13 +422,13 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; display
             <path d="M349 112V122" class="s-arrow"/>
             <rect x="151" y="112" width="128" height="52" rx="9" class="s-box-hi"/>
             <text x="215" y="134" text-anchor="middle" class="s-label">XGBoost model</text>
-            <text x="215" y="151" text-anchor="middle" class="s-sub">3 seasons of games</text>
+            <text x="215" y="151" text-anchor="middle" class="s-sub">2 seasons of games</text>
             <rect x="300" y="122" width="108" height="42" rx="9" class="s-box"/>
             <text x="354" y="141" text-anchor="middle" class="s-label">Groq LLM</text>
             <text x="354" y="156" text-anchor="middle" class="s-sub">scouting + fact-check</text>
             <rect x="12" y="112" width="118" height="52" rx="9" class="s-box"/>
-            <text x="71" y="134" text-anchor="middle" class="s-label">Redis cache</text>
-            <text x="71" y="151" text-anchor="middle" class="s-sub">Upstash · &lt;200ms</text>
+            <text x="71" y="134" text-anchor="middle" class="s-label">Redis</text>
+            <text x="71" y="151" text-anchor="middle" class="s-sub">Upstash</text>
             <path d="M151 138H132" class="s-arrow" marker-end="url(#ah)"/>
             <rect x="80" y="196" width="260" height="54" rx="10" class="s-box"/>
             <text x="210" y="219" text-anchor="middle" class="s-label">FastAPI → Next.js on Vercel</text>
@@ -418,7 +443,7 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; display
           <span class="award">🏆 Best AI/ML Hack</span>
           <p>An NBA platform for new fans: tonight's game predictions, AI scouting reports, and a fact-checker for sports-media hot takes. Built in 24 hours.</p>
           <ul>
-            <li>Trained XGBoost on <span class="num">3</span> seasons of game logs; served predictions in <span class="num">&lt;200ms</span> with Redis.</li>
+            <li>Trained XGBoost on <span class="num">24</span> features from <span class="num">2</span> NBA seasons (<span class="num">1,000</span> games), with <span class="num">60%</span> accuracy on held-out games.</li>
             <li>An LLM on Groq (GPT-OSS 120B) writes player scouting reports and grades media claims against the stats.</li>
           </ul>
           <div class="chips"><span>Python</span><span>FastAPI</span><span>XGBoost</span><span>Next.js</span><span>Supabase</span><span>Redis</span><span>Groq</span></div>
@@ -465,7 +490,7 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; display
         <div class="body">
           <p class="kicker">Full-stack ML · HackUMass XIII · Nov 2025</p>
           <h3>FlyWise</h3>
-          <p>A flight assistant that tells you when to book. It forecasts short-term fare trends, recommends buy or wait, and explains the call in plain language.</p>
+          <p>A flight assistant that tells you when to book. It forecasts short-term fare trends, recommends buy or wait, and explains why.</p>
           <ul>
             <li>FastAPI backend with an ML price forecast; React + TypeScript frontend.</li>
             <li>Gemini turns the forecast into a short recommendation for the traveler.</li>
@@ -489,9 +514,9 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; display
       </div>
     </div>
     <ol class="timeline">
-      <li class="tl soon">
+      <li class="tl">
         <span class="date">Nov 2026</span>
-        <div><span class="tag">Coming up</span><h4>HackUMass XIV</h4><p>UMass Amherst, Nov 13–15.</p></div>
+        <div><span class="tag">Audio + AI</span><h4>HackUMass XIV</h4><p>Built Beatopia, a sample finder and browser chop editor for new producers.</p></div>
       </li>
       <li class="tl">
         <span class="date">Oct 2026</span>
